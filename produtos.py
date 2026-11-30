@@ -20,3 +20,16 @@ def validar_produto(lista, produto):
     if produto[5] < produto[4]:
         return False
     return True
+
+# Vou iniciar a função de cadastar o produto
+def cadastrar_produto(lista):
+    print("\n===== CADASTRO DE PRODUTO =====")
+    codigo = input("Código: ").strip()
+    nome = input("Nome: ").strip()
+    categoria = input("Categoria: ").strip()
+
+    quantidade_texto = input("Quantidade: ").strip()
+    while not quantidade_texto.isdigit():
+        print("Digite apenas números inteiros positivos.")
+        quantidade_texto = input("Informe novamente a quantidade: ").strip()
+    quantidade = int(quantidade_texto)
