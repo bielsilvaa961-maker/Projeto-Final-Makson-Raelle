@@ -48,3 +48,10 @@ def cadastrar_produto(lista):
 
     preco = float(input("Preço (use ponto, exemplo: 12.50): "))
     novo_produto = [codigo, nome, categoria, quantidade, estoque_minimo, quantidade_ideal, preco]
+
+    # Executar a função validar_produto para retornar um resultado, complementando o cadastro
+    if validar_produto(lista, novo_produto):
+        lista.append(novo_produto)
+        print("Produto cadastrado com sucesso!")
+    else:
+        print("Erro: dados inválidos ou código já existente.")
