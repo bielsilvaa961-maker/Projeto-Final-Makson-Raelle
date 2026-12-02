@@ -1,5 +1,6 @@
 # Autor: Makson
 # Vou criar função para procurar o produto
+#   novo_produto = [codigo, nome, categoria, quantidade, estoque_minimo, quantidade_ideal, preco]
 def buscar_produto(lista, codigo):
     for i in lista:
         if i[0] == codigo:
@@ -96,3 +97,17 @@ def alterar_produto(lista):
             encontrado[5] = nova_ideal
             encontrado[6] = novo_preco
             print("\nProduto alterado com sucesso!")
+
+def exluir_produto(lista):
+    print("\n===== REMOVER PRODUTO =====")
+    codigo = input("Informe o código do produto: ")
+    encontrado = buscar_produto(lista, codigo)
+    if encontrado == None:
+        print("Produto não encontrado.")
+    else:
+        confirmacao = input("Deseja realmente excluir? (s/n): ")
+        if confirmacao == "s":
+            lista.remove(encontrado)
+            print("Produto excluído com sucesso!")
+        else:
+            print("Exclusão cancelada com sucesso!")
