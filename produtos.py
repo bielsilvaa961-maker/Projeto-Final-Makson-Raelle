@@ -55,3 +55,17 @@ def cadastrar_produto(lista):
         print("Produto cadastrado com sucesso!")
     else:
         print("Erro: dados inválidos ou código já existente.")
+
+# Criar função para consultar todos os produtos cadastrados
+def consultar_produtos(lista):
+    if len(lista) == 0:
+        print("Não existem produtos cadastrados.")
+    else:
+        for produto in lista:
+            print("Código:", produto[0])
+            print("Nome:", produto[1])
+            print("Categoria:", produto[2])
+            print("Quantidade:", produto[3])
+            print("Estoque mínimo:", produto[4])
+            print("Quantidade ideal:", produto[5])
+            print("Preço", produto[6])
