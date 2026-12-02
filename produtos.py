@@ -69,3 +69,15 @@ def consultar_produtos(lista):
             print("Estoque mínimo:", produto[4])
             print("Quantidade ideal:", produto[5])
             print("Preço", produto[6])
+
+# Criar a função para alterar o produto
+def alterar_produto(lista):
+    print("\n===== ALTERAR PRODUTO =====")
+    codigo = input("Informe o código do produto: ")
+    encontrado = buscar_produto(lista, codigo)
+    if encontrado == None:
+        print("Produto não encontrado.")
+    else:
+        print("Produto encontrado:", encontrado[1])
+        novo_nome = input("Novo nome: ")
+        nova_categoria = input("Nova categoria: ")
