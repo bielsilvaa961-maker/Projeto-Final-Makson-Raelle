@@ -100,7 +100,7 @@ def alterar_produto(lista):
 
 def exluir_produto(lista):
     print("\n===== REMOVER PRODUTO =====")
-    codigo = input("Informe o código do produto: ")
+    codigo = input("Informe o código do produto que deseja excluir: ")
     encontrado = buscar_produto(lista, codigo)
     if encontrado == None:
         print("Produto não encontrado.")
@@ -110,4 +110,4 @@ def exluir_produto(lista):
             lista.remove(encontrado)
             print("Produto excluído com sucesso!")
         else:
-            print("Exclusão cancelada com sucesso!")
+            print("Exclusão cancelada.")
