@@ -81,3 +81,18 @@ def alterar_produto(lista):
         print("Produto encontrado:", encontrado[1])
         novo_nome = input("Novo nome: ")
         nova_categoria = input("Nova categoria: ")
+        novo_minimo = int(input("Novo estoque mínimo: "))
+        nova_ideal = int(input("Nova quantidade ideal: "))
+        novo_preco = float(input("Novo preço: "))
+
+        if novo_nome.strip() == "" or nova_categoria.strip() == "":
+            print("Nome e categoria são obrigatórios.")
+        elif novo_minimo < 0 or nova_ideal < novo_minimo or novo_preco < 0:
+           print("Erro: valores inválidos.") 
+        else:
+            encontrado[1] = novo_nome
+            encontrado[2] = nova_categoria
+            encontrado[4] = novo_minimo
+            encontrado[5] = nova_ideal
+            encontrado[6] = novo_preco
+            print("\nProduto alterado com sucesso!")
