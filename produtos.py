@@ -111,3 +111,18 @@ def exluir_produto(lista):
             print("Produto excluído com sucesso!")
         else:
             print("Exclusão cancelada.")
+
+def registrar_entrada(lista):
+    print("\n===== REGISTRAR ENTRADA =====")
+    codigo = input("Informe o código do produto: ")
+    encontrado = buscar_produto(lista, codigo)
+    if encontrado == None:
+        print("Produto não encontrado.")
+    else:
+        quantidade = int(input("Quantidade recebida: "))
+        if quantidade <= 0:
+            print("Quantidade inválida.")
+        else:
+            encontrado[3] += quantidade
+            print("Entrada registrada com sucesso!")
+            return [codigo, encontrado[1], "Entrada", quantidade]
