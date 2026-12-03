@@ -126,3 +126,19 @@ def registrar_entrada(lista):
             encontrado[3] += quantidade
             print("Entrada registrada com sucesso!")
             return [codigo, encontrado[1], "Entrada", quantidade]
+
+def registrar_saida(lista):
+    print("\n===== REGISTRAR SAÍDA =====")
+    codigo = input("Informe o código do produto: ")
+    encontrado = buscar_produto(lista, codigo)
+    if encontrado == None:
+        print("Produto não encontrado.")
+    else:
+        print("Quantidade disponível:", encontrado[3])
+        quantidade = int(input("Quantidade que sairá: "))
+        if quantidade <= 0 or quantidade > encontrado[3]:
+            print("Quantidade inválida.")
+        else:
+            encontrado[3] -= quantidade
+            print("Saída registrada com sucesso!")
+            return [codigo, encontrado[1], "Saída", quantidade]
