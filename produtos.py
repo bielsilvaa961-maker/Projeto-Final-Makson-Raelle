@@ -33,19 +33,19 @@ def cadastrar_produto(lista):
 
     quantidade_texto = input("Quantidade: ").strip()
     while not quantidade_texto.isdigit():
-        print("Digite apenas números inteiros positivos!")
+        console.print("[yellow]Digite apenas números inteiros positivos![/yellow]")
         quantidade_texto = input("Informe novamente a quantidade: ").strip()
     quantidade = int(quantidade_texto)
 
     estoque_minimo_texto = input("Estoque mínimo: ").strip()
     while not estoque_minimo_texto.isdigit():
-        print("Digite apenas números inteiros!")
+        console.print("[yellow]Digite apenas números inteiros![/yellow]")
         estoque_minimo_texto = input("Informe novamente o estoque mínimo: ").strip()
     estoque_minimo = int(estoque_minimo_texto)
 
     quantidade_ideal_texto = input("Quantidade ideal: ").strip()
     while not quantidade_ideal_texto.isdigit():
-        print("Digite apenas números inteiros!")
+        console.print("[yellow]Digite apenas números inteiros![/yellow]")
         quantidade_ideal_texto = input("Informe novamente a quantidade ideal: ").strip()
     quantidade_ideal = int(quantidade_ideal_texto)
 
