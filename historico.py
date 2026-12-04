@@ -1,7 +1,7 @@
 # Autor: Raelle 
-
+from rich.console import Console
 import csv 
-
+console = Console()
 def salvar_movimentacao(movimentacao):
     with open("movimentacoes.csv","a",newline="",encoding="utf-8") as arq:
         salvador = csv.writer(arq)
@@ -10,7 +10,7 @@ def salvar_movimentacao(movimentacao):
             salvador.writerow(movimentacao)
             
 def consultar_movimentacoes():
-    print("\n===== HISTÓRICO DE MOVIMENTAÇÕES =====")
+    console.rule("[cyan bold]HISTÓRICO DE MOVIMENTAÇÕES[/cyan bold]")
     with open("movimentacoes.csv","r", newline="", encoding="utf-8") as arq:
         leitor = csv.reader(arq)
         cabecalho = True
@@ -18,8 +18,8 @@ def consultar_movimentacoes():
             if cabecalho:
                 cabecalho = False
             else:
-                print(f"Código:{linha[0]}")
-                print(f"Nome: {linha[1]}")
-                print(f"Tipo de movimentação: {linha[2]}")
-                print(f"Quantidade: {linha[3]}")
-                
+                console.print(f"[cyan]Código:[/cyan] {linha[0]}")
+                console.print(f"[cyan]Nome:[/cyan] {linha[1]}")
+                console.print(f"[cyan]Tipo de movimentação:[/cyan] {linha[2]}")
+                console.print(f"[cyan]Quantidade:[/cyan] {linha[3]}")
+                console.print()
