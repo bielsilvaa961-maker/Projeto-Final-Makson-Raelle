@@ -1,6 +1,8 @@
 # Autor: Makson
 # Vou criar função para procurar o produto
 #   novo_produto = [codigo, nome, categoria, quantidade, estoque_minimo, quantidade_ideal, preco]
+from rich.console import Console
+console = Console()
 def buscar_produto(lista, codigo):
     for i in lista:
         if i[0] == codigo:
@@ -24,7 +26,7 @@ def validar_produto(lista, produto):
 
 # Vou iniciar a função de cadastar o produto
 def cadastrar_produto(lista):
-    print("\n===== CADASTRO DE PRODUTO =====")
+    console.rule("[bold cyan]CADASTRO DE PRODUTO[/bold cyan]")
     codigo = input("Código: ").strip()
     nome = input("Nome: ").strip()
     categoria = input("Categoria: ").strip()
