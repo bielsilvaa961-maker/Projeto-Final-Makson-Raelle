@@ -2,6 +2,7 @@
 # Vou criar função para procurar o produto
 #   novo_produto = [codigo, nome, categoria, quantidade, estoque_minimo, quantidade_ideal, preco]
 from rich.console import Console
+from rich.table import Table
 console = Console()
 def buscar_produto(lista, codigo):
     for i in lista:
@@ -62,24 +63,35 @@ def cadastrar_produto(lista):
 # Criar função para consultar todos os produtos cadastrados
 def consultar_produtos(lista):
     if len(lista) == 0:
-        print("Não existem produtos cadastrados.")
+        console.print("[yellow]Não existem produtos cadastrados.[/yellow]")
     else:
-        for produto in lista:
-            print("Código:", produto[0])
-            print("Nome:", produto[1])
-            print("Categoria:", produto[2])
-            print("Quantidade:", produto[3])
-            print("Estoque mínimo:", produto[4])
-            print("Quantidade ideal:", produto[5])
-            print("Preço", produto[6])
+        tabela = Table(title="PRODUTOS CADASTRADOS", header_style="bold cyan")
+        tabela.add_column("Código")
+        tabela.add_column("Nome")
+        tabela.add_column("Categoria")
+        tabela.add_column("Quantidade", justify="right")
+        tabela.add_column("Estoque mínimo", justify="right")
+        tabela.add_column("Quantidade ideal", justify="right")
+        tabela.add_column("Preço", justify="right")
+        for produto in lista: 
+            tabela.add_row(
+            str(produto[0]),
+            produto[1],
+            produto[2],
+            str(produto[3]),
+            str(produto[4]),
+            str(produto[5]),
+            f"R$ {produto[6]:.2f}"
+            )
+        console.print(tabela)
 
 # Criar a função para alterar o produto
 def alterar_produto(lista):
-    print("\n===== ALTERAR PRODUTO =====")
+    console.rule("[bold cyan]ALTERAR PRODUTO[/bold cyan]")
     codigo = input("Informe o código do produto: ")
     encontrado = buscar_produto(lista, codigo)
     if encontrado == None:
-        print("Produto não encontrado.")
+        console.print("[red]Produto não encontrado.[/red]")
     else:
         print("Produto encontrado:", encontrado[1])
         novo_nome = input("Novo nome: ")
@@ -89,19 +101,19 @@ def alterar_produto(lista):
         novo_preco = float(input("Novo preço: "))
 
         if novo_nome.strip() == "" or nova_categoria.strip() == "":
-            print("Nome e categoria são obrigatórios.")
+            console.print("[yellow]Nome e categoria são obrigatórios.[/yellow]")
         elif novo_minimo < 0 or nova_ideal < novo_minimo or novo_preco < 0:
-           print("Erro: valores inválidos.") 
+           console.print("[red]Erro: valores inválidos.[/red]") 
         else:
             encontrado[1] = novo_nome
             encontrado[2] = nova_categoria
             encontrado[4] = novo_minimo
             encontrado[5] = nova_ideal
             encontrado[6] = novo_preco
-            print("\nProduto alterado com sucesso!")
+            console.print("[green]\nProduto alterado com sucesso![/green]")
 
 def exluir_produto(lista):
-    print("\n===== REMOVER PRODUTO =====")
+    console.rule("[cyan bold]REMOVER PRODUTO[/cyan bold]")
     codigo = input("Informe o código do produto que deseja excluir: ")
     encontrado = buscar_produto(lista, codigo)
     if encontrado == None:
@@ -110,37 +122,37 @@ def exluir_produto(lista):
         confirmacao = input("Deseja realmente excluir? (s/n): ")
         if confirmacao == "s":
             lista.remove(encontrado)
-            print("Produto excluído com sucesso!")
+            console.print("[green]Produto excluído com sucesso![/green]")
         else:
-            print("Exclusão cancelada.")
+            console.print("[blue]Exclusão cancelada.[/blue]")
 
 def registrar_entrada(lista):
-    print("\n===== REGISTRAR ENTRADA =====")
+    console.rule("[cyan bold]RESGISTRAR ENTRADA[/cyan bold]")
     codigo = input("Informe o código do produto: ")
     encontrado = buscar_produto(lista, codigo)
     if encontrado == None:
-        print("Produto não encontrado.")
+        console.print("[red]Produto não encontrado.[/red]")
     else:
         quantidade = int(input("Quantidade recebida: "))
         if quantidade <= 0:
-            print("Quantidade inválida.")
+            console.print("[red]Quantidade inválida.[/red]")
         else:
             encontrado[3] += quantidade
-            print("Entrada registrada com sucesso!")
+            console.print("[green]Entrada registrada com sucesso![/green]")
             return [codigo, encontrado[1], "Entrada", quantidade]
 
 def registrar_saida(lista):
-    print("\n===== REGISTRAR SAÍDA =====")
+    console.rule("[cyan bold]RESGISTRAR SAÍDA[/cyan bold]")
     codigo = input("Informe o código do produto: ")
     encontrado = buscar_produto(lista, codigo)
     if encontrado == None:
-        print("Produto não encontrado.")
+        console.print("[red]Produto não encontrado.[/red]")
     else:
         print("Quantidade disponível:", encontrado[3])
         quantidade = int(input("Quantidade que sairá: "))
         if quantidade <= 0 or quantidade > encontrado[3]:
-            print("Quantidade inválida.")
+            console.print("[red]Quantidade inválida.[/red]")
         else:
             encontrado[3] -= quantidade
-            print("Saída registrada com sucesso!")
+            console.print("[green]Saída registrada com sucesso![/green]")
             return [codigo, encontrado[1], "Saída", quantidade]
