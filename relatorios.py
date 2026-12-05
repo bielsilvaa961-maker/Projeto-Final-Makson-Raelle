@@ -33,3 +33,4 @@ def sugerir_reposicao(lista):
             if not encontrou:
                 print("Todos os produtos estão em estoque ideal ou acima do ideal.")
                 print("Logo, não há necessidades de reposição.")
+
