@@ -112,7 +112,7 @@ def alterar_produto(lista):
             encontrado[6] = novo_preco
             console.print("[green]\nProduto alterado com sucesso![/green]")
 
-def exluir_produto(lista):
+def excluir_produto(lista):
     console.rule("[cyan bold]REMOVER PRODUTO[/cyan bold]")
     codigo = input("Informe o código do produto que deseja excluir: ")
     encontrado = buscar_produto(lista, codigo)
