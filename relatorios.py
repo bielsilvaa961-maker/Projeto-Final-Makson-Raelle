@@ -25,13 +25,13 @@ def mostrar_alertas(lista):
                     "[red]ESTOQUE BAIXO[/red]" 
                 )
                 encontrou = True
-            if encontrou:
-                console.print(tabela)
-            if not encontrou:
-                console.print("[green]Todos os produtos estão com estoque acima do mínimo.[/green]")
+        if encontrou:
+            console.print(tabela)
+        else:
+            console.print("[green]Todos os produtos estão com estoque acima do mínimo.[/green]")
                 
 def sugerir_reposicao(lista):
-    console.rule("[bold cyan]SUGESTÕES DE REPOSIÇÃO[/bold byan]")
+    console.rule("[bold cyan]SUGESTÕES DE REPOSIÇÃO[/bold cyan]")
     if len(lista) == 0:
         console.print("[red]Não existem produtos cadastrados.[/red]")
     else:
@@ -39,6 +39,7 @@ def sugerir_reposicao(lista):
         tabela.add_column("Produto", justify="center")
         tabela.add_column("Quantidade Disponível", justify="center")
         tabela.add_column("Estoque Mínimo", justify="center")
+        tabela.add_column("Quantidade Ideal", justify="center")
         tabela.add_column("Quantidade para Reposição", justify="center")
         encontrou = False
         for produto in lista:
@@ -52,11 +53,11 @@ def sugerir_reposicao(lista):
                     str(reposicao)
                     )
                 encontrou = True
-            if encontrou:
-                console.print(tabela)
-            if not encontrou:
-                console.print("[green]Todos os produtos estão em estoque ideal ou acima do ideal.[/green]")
-                console.print("[green]Logo, não há necessidades de reposição.[/green]")
+        if encontrou:
+            console.print(tabela)
+        else:
+            console.print("[green]Todos os produtos estão em estoque ideal ou acima do ideal.[/green]")
+            console.print("[green]Logo, não há necessidades de reposição.[/green]")
 
 def mostrar_relatorio(lista):
     console.rule("[bold cyan]RELATÓRIO GERAL DO ESTOQUE[/bold cyan]")
@@ -71,7 +72,7 @@ def mostrar_relatorio(lista):
             valor_total += produto[3] * produto[6]
             if produto[3] <= produto[4]:
                 produtos_baixos += 1
-            tabela = Table(title="RESUMO GERAL DO ESTOQUE", header_style="bold cyan", show_lines=True)
+        tabela = Table(title="RESUMO GERAL DO ESTOQUE", header_style="bold cyan", show_lines=True)
         tabela.add_column("Informação", justify="center")
         tabela.add_column("Resultado", justify="center")
 
