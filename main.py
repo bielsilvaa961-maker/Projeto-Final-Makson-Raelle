@@ -1,23 +1,30 @@
+from rich.console import Console
+from rich.panel import Panel
+from rich.table import Table
 from produtos import *
 from arquivos import carregar_produtos, salvar_produtos
 from historico import salvar_movimentacao, consultar_movimentacoes
 from relatorios import mostrar_alertas, sugerir_reposicao, mostrar_relatorio
 console = Console()
 def menu_principal():
-    print("\n===== ESTOQUE INTELIGENTE =====")
-    print("1 - Cadastrar produto")
-    print("2 - Consultar produtos")
-    print("3 - Alterar produto")
-    print("4 - Excluir produto")
-    print("5 - Registrar entrada")
-    print("6 - Registrar saída")
-    print("7 - Connsultar estoque")
-    print("8 - Produtos com estoque baixo")
-    print("9 - Sugestões de reposição")
-    print("10 - Histórico de movimentações")
-    print("11 - Relatório geral")
-    print("12 - Sair")
-    escolha = input("Analise essas opcões e faça uma escolha: ").strip()
+    console.print(
+    Panel.fit(
+        "[bold cyan]ESTOQUE INTELIGENTE[/bold cyan]\n"
+        "[dim]Gerenciamento de produtos e mercadorias[/dim]",
+        border_style="cyan"))
+    print("[cyan]1[/cyan] - Cadastrar produto")
+    print("[cyan]2[/cyan] - Consultar produtos")
+    print("[cyan]3[/cyan] - Alterar produto")
+    print("[cyan]4[/cyan] - Excluir produto")
+    print("[cyan]5[/cyan] - Registrar entrada")
+    print("[cyan]6[/cyan] - Registrar saída")
+    print("[cyan]7[/cyan] - Connsultar estoque")
+    print("[cyan]8[/cyan] - Produtos com estoque baixo")
+    print("[cyan]9[/cyan] - Sugestões de reposição")
+    print("[cyan]10[/cyan] - Histórico de movimentações")
+    print("[cyan]11[/cyan] - Relatório geral")
+    print("[cyan]12[/cyan] - Sair")
+    escolha = console.input("[bold cyan]Analise essas opcões e faça uma escolha: [/bold cyan]").strip()
     return escolha
 
 def executar_sistema():
@@ -28,7 +35,7 @@ def executar_sistema():
             cadastrar_produto(produtos)
             salvar_produtos(produtos)
         elif escolha == "2":
-            print("Consulta selecionada!")
+            console.print("[green]Consulta selecionada![/green]")
             print("Produtos carregados:", len(produtos))
             consultar_produtos(produtos)
         elif escolha == "3":
@@ -51,12 +58,21 @@ def executar_sistema():
             codigo = input("Informe o código do produto:")
             encontrado = buscar_produto(produtos, codigo)
             if encontrado == None:
-                print("Produto não encontrado.")
+                console.print("[red]Produto não encontrado.[/red]")
             else:
-                print("Produto:", encontrado[1])
-                print("Quantidade disponível:", encontrado[3])
-                print("Estoque mínimo:", encontrado[4])
-                print("Quantidade ideal:", encontrado[5])
+                tabela = Table(title="ESTOQUE DO PRODUTO", header_style="bold cyan", shw_lines=True)
+                tabela.add_column("Produto", justify="center")
+                tabela.add_column("Quantidade Disponível", justify="center")
+                tabela.add_column("Estoque Mínimo", justify="center")
+                tabela.add_column("Quantidade Ideal", justify="center")
+                tabela.add_row(
+                    encontrado[1],
+                    str(encontrado[3]),
+                    str(encontrado[4]),
+                    str(encontrado[5])
+                    )  
+                console.print(tabela)
+
         elif escolha == "8":
             mostrar_alertas(produtos)
         elif escolha == "9":
@@ -67,8 +83,8 @@ def executar_sistema():
             mostrar_relatorio(produtos)
         elif escolha == "12":
             salvar_produtos(produtos)
-            print("Encerrando o Estoque Inteligente...")
+            console.print("[yellow]Encerrando o Estoque Inteligente...[/yellow]")
             break
         else:
-            print("Escolha inválida. Tente novamente!")
-    executar_sistema()            
+            console.print("[red]Escolha inválida. Tente novamente![/red]")
+executar_sistema()            
