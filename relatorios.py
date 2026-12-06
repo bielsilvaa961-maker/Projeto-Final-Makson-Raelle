@@ -72,8 +72,11 @@ def mostrar_relatorio(lista):
             if produto[3] <= produto[4]:
                 produtos_baixos += 1
             tabela = Table(title="RESUMO GERAL DO ESTOQUE", header_style="bold cyan", show_lines=True)
-            tabela.add_column("Informação", justify="center")
-            tabela.add_row("Produtos cadastrados", str(len(lista)))
-            tabela.add_row("Total de unidades", str(total_unidades))
-            tabela.add_row("Produtos com estoque baixo", str(produtos_baixos))
-            tabela.add_row("Valor estimado do estoque", f"R$ {valor_total:.2f}")
+        tabela.add_column("Informação", justify="center")
+        tabela.add_column("Resultado", justify="center")
+
+        tabela.add_row("Produtos cadastrados", str(len(lista)))
+        tabela.add_row("Total de unidades", str(total_unidades))
+        tabela.add_row("Produtos com estoque baixo", str(produtos_baixos))
+        tabela.add_row("Valor estimado do estoque", f"R$ {valor_total:.2f}")
+        console.print(tabela)
