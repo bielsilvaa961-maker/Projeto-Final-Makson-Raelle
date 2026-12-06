@@ -12,18 +12,18 @@ def menu_principal():
         "[bold cyan]ESTOQUE INTELIGENTE[/bold cyan]\n"
         "[dim]Gerenciamento de produtos e mercadorias[/dim]",
         border_style="cyan"))
-    print("[cyan]1[/cyan] - Cadastrar produto")
-    print("[cyan]2[/cyan] - Consultar produtos")
-    print("[cyan]3[/cyan] - Alterar produto")
-    print("[cyan]4[/cyan] - Excluir produto")
-    print("[cyan]5[/cyan] - Registrar entrada")
-    print("[cyan]6[/cyan] - Registrar saída")
-    print("[cyan]7[/cyan] - Connsultar estoque")
-    print("[cyan]8[/cyan] - Produtos com estoque baixo")
-    print("[cyan]9[/cyan] - Sugestões de reposição")
-    print("[cyan]10[/cyan] - Histórico de movimentações")
-    print("[cyan]11[/cyan] - Relatório geral")
-    print("[cyan]12[/cyan] - Sair")
+    console.print("[cyan]1[/cyan] - Cadastrar produto")
+    console.print("[cyan]2[/cyan] - Consultar produtos")
+    console.print("[cyan]3[/cyan] - Alterar produto")
+    console.print("[cyan]4[/cyan] - Excluir produto")
+    console.print("[cyan]5[/cyan] - Registrar entrada")
+    console.print("[cyan]6[/cyan] - Registrar saída")
+    console.print("[cyan]7[/cyan] - Consultar estoque")
+    console.print("[cyan]8[/cyan] - Produtos com estoque baixo")
+    console.print("[cyan]9[/cyan] - Sugestões de reposição")
+    console.print("[cyan]10[/cyan] - Histórico de movimentações")
+    console.print("[cyan]11[/cyan] - Relatório geral")
+    console.print("[cyan]12[/cyan] - Sair")
     escolha = console.input("[bold cyan]Analise essas opcões e faça uma escolha: [/bold cyan]").strip()
     return escolha
 
@@ -60,7 +60,7 @@ def executar_sistema():
             if encontrado == None:
                 console.print("[red]Produto não encontrado.[/red]")
             else:
-                tabela = Table(title="ESTOQUE DO PRODUTO", header_style="bold cyan", shw_lines=True)
+                tabela = Table(title="ESTOQUE DO PRODUTO", header_style="bold cyan", show_lines=True)
                 tabela.add_column("Produto", justify="center")
                 tabela.add_column("Quantidade Disponível", justify="center")
                 tabela.add_column("Estoque Mínimo", justify="center")
