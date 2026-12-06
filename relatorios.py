@@ -1,21 +1,32 @@
 #Autor: Raelle
-
+from rich.console import Console
+from rich.table import Table
+console = Console()
 def mostrar_alertas(lista):
-    print("\=====ALERTAS DE ESTOQUE=====")
+    console.rule("[bold cyan]ALERTAS DE ESTOQUE[/bold cyan]")
     
     if len(lista) == 0:
-        print("Não existem produtos cadastrados.")
+        console.print("[red]Não existem produtos cadastrados.[/red]")
     else:
+        tabela = Table(title="ALERTAS DE ESTOQUE", header_style="bold cyan", show_lines=True)
+        tabela.add_column("Produto", justify="center")
+        tabela.add_column("Quantidade Disponível", justify="center")
+        tabela.add_column("Estoque Mínimo", justify="center")
+        tabela.add_column("Situação Atual", justify="center")
         encontrou = False
         for produto in lista:
             if produto[3] <= produto[4]:
+                tabela.add_row(
+                   produto[1],
+                    str(produto[3]),
+                    str(produto[4]),
+                    "[red]ESTOQUE BAIXO[/red]" 
+                )
                 encontrou = True
-                print("Produto:", produto[1])
-                print("Quantidade disponível:", produto[3])
-                print("Estoque mínimo:", produto[4])
-                print("ATENÇÃO: ESTOQUE BAIXO!")
+            if encontrou:
+                console.print(tabela)
             if not encontrou:
-                print("Todos os produtos estão com estoque acima do mínimo.")
+                console.print("[green]Todos os produtos estão com estoque acima do mínimo.[/green]")
                 
 def sugerir_reposicao(lista):
     print("\n=====SUGESTÕES DE REPOSIÇÃO=====")
