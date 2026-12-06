@@ -31,21 +31,32 @@ def mostrar_alertas(lista):
                 console.print("[green]Todos os produtos estão com estoque acima do mínimo.[/green]")
                 
 def sugerir_reposicao(lista):
-    print("\n=====SUGESTÕES DE REPOSIÇÃO=====")
+    console.rule("[bold cyan]SUGESTÕES DE REPOSIÇÃO[/bold byan]")
     if len(lista) == 0:
-        print("Não existem produtos cadastrados.")
+        console.print("[red]Não existem produtos cadastrados.[/red]")
     else:
+        tabela = Table(title="SUGESTÃO DE REPOSIÇÃO",header_style="bold cyan",show_lines=True)
+        tabela.add_column("Produto", justify="center")
+        tabela.add_column("Quantidade Disponível", justify="center")
+        tabela.add_column("Estoque Mínimo", justify="center")
+        tabela.add_column("Quantidade para Reposição", justify="center")
         encontrou = False
         for produto in lista:
-            if produto[3] < produto[5]: reposicao = produto[5] - produto[3]
-            print("Produto:", produto[1])
-            print("Quantidade disponível:", produto[3])
-            print("Quantidade ideal:", produto[5])
-            print("Quantidade do produto para reposição:", reposicao)
-            encontrou = True
+            if produto[3] <= produto[4]: 
+                reposicao = produto[5] - produto[3]
+                tabela.add_row(
+                    produto[1],
+                    str(produto[3]),
+                    str(produto[4]),
+                    str(produto[5]),
+                    str(reposicao)
+                    )
+                encontrou = True
+            if encontrou:
+                console.print(tabela)
             if not encontrou:
-                print("Todos os produtos estão em estoque ideal ou acima do ideal.")
-                print("Logo, não há necessidades de reposição.")
+                console.print("[green]Todos os produtos estão em estoque ideal ou acima do ideal.[/green]")
+                console.print("[green]Logo, não há necessidades de reposição.[/green]")
 
 def mostrar_relatorio(lista):
     console.rule("[bold cyan]RELATÓRIO GERAL DO ESTOQUE[/bold cyan]")
