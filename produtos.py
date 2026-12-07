@@ -56,9 +56,9 @@ def cadastrar_produto(lista):
     # Executar a função validar_produto para retornar um resultado, complementando o cadastro
     if validar_produto(lista, novo_produto):
         lista.append(novo_produto)
-        print("Produto cadastrado com sucesso!")
+        console.print("[green]Produto cadastrado com sucesso![/green]")
     else:
-        print("Erro: dados inválidos ou código já existente.")
+        console.print("[red]Erro: dados inválidos ou código já existente.[/red]")
 
 # Criar função para consultar todos os produtos cadastrados
 def consultar_produtos(lista):
