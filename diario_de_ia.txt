@@ -1,0 +1,98 @@
+# Meu Diário de IA do Nosso Projeto
+Projeto: Estoque Inteligente  
+Autor: Makson
+
+Data: 27/11/2026
+1-Pergunta: Para que servem os métodos `isdigit()` e `strip()` na validação de informações digitadas pelo usuário?
+
+Resposta: Os métodos `isdigit()` e `strip()` são utilizados no tratamento de strings em Python. O método `isdigit()` verifica se todos os caracteres
+de uma string são numéricos, retornando `True` quando a informação contém somente números e `False` quando apresenta algum caractere diferente.
+Já o método `strip()` remove os espaços em branco que aparecem no início e no final de um texto. Esses métodos podem ser utilizados durante a
+validação de informações fornecidas pelo usuário, ajudando a identificar entradas inadequadas e organizar os dados antes de realizar outras 
+operações. Dessa maneira, contribuem para tornar o processamento das informações mais seguro e organizado.
+
+.O que aprendi: Aprendi que "isdigit()" permite verificar se um texto contém apenas números, enquanto "strip()" remove espaços desnecessários. 
+Posso aplicar esses métodos na validação dos códigos e das quantidades dos produtos, evitando problemas causados por informações digitadas 
+incorretamente.
+
+
+Data: 29/11/2026
+2-Pergunta: Qual é a diferença entre utilizar `return` e `print()` dentro de uma função?
+
+Resposta: Os comandos 'return' e 'print()' possuem finalidades diferentes dentro de uma função em Python. O 'print()' é utilizado para apresentar
+informações na tela, permitindo que o usuário visualize mensagens e resultados durante a execução do programa. Já o "return" permite que uma função
+devolva um resultado para o local onde foi chamada, possibilitando que esse valor seja armazenado em uma variável ou utilizado em outra operação.
+Outra diferença importante é que o `return` encerra a execução da função naquele momento, enquanto o 'print()' apenas exibe uma informação e 
+permite que a função continue executando as instruções seguintes. A escolha entre os dois depende da finalidade da função.
+
+.O que aprendi: Aprendi que "print()" serve para exibir informações, enquanto "return" permite devolver resultados para outras partes do programa.
+Posso aplicar essa diferença nas funções de busca e cadastro de produtos, principalmente quando preciso recuperar um resultado e utilizá-lo em
+outra operação.
+
+
+Data: 01/12/2026
+3-Pergunta: Como funciona um laço `for` para percorrer os elementos de uma lista?
+
+Resposta: O laço `for` é uma estrutura de repetição utilizada para percorrer os elementos de uma sequência, como listas, strings e outras coleções
+de dados. Durante sua execução, ele acessa cada elemento individualmente e realiza as instruções que estão dentro de sua estrutura. Também pode
+ser combinado com estruturas condicionais, como `if`, permitindo analisar os elementos e executar determinadas ações de acordo com as condições
+estabelecidas. Essa estrutura é especialmente útil quando precisamos trabalhar com vários dados, pois evita a necessidade de escrever instruções
+separadas para cada posição de uma lista, tornando o código mais organizado e reduzindo a repetição de comandos.
+
+.O que aprendi: Aprendi que o laço "for" permite percorrer todos os elementos de uma lista e realizar verificações individualmente. Posso utilizar
+esse conhecimento nas consultas de produtos, na identificação de estoques baixos e nos cálculos utilizados pelos relatórios do sistema.
+
+    
+Data: 01/12/2026
+4-Pergunta: Como utilizar estruturas condicionais para verificar se um produto está com estoque baixo?
+
+Resposta: As estruturas condicionais, como `if`, `elif` e `else`, permitem que um programa tome decisões de acordo com determinadas condições. 
+Para verificar se um produto está com estoque baixo, podemos comparar sua quantidade disponível com o limite mínimo estabelecido. Quando a quantidade
+disponível for menor ou igual ao estoque mínimo, a condição será verdadeira e o programa poderá realizar uma ação específica, como apresentar um 
+aviso. Caso contrário, poderá informar que o produto possui quantidade suficiente. Esse tipo de comparação é importante em sistemas de gerenciamento,
+pois permite analisar informações automaticamente e apresentar resultados de acordo com as regras definidas.
+
+.O que aprendi: Aprendi a utilizar comparações e estruturas condicionais para identificar situações específicas. Posso aplicar esse conhecimento
+na função "mostrar_alertas()", verificando quais produtos possuem quantidade disponível menor ou igual ao estoque mínimo e precisam de atenção.
+
+
+Data: 04/12/2026
+5-Pergunta: Qual é a finalidade da classe `Console` da biblioteca Rich e como ela permite personalizar a apresentação do terminal?
+
+Resposta: A classe `Console`, pertencente à biblioteca Rich, oferece recursos para melhorar a apresentação e a interação de programas executados
+no terminal. Por meio dela, podemos exibir textos com diferentes cores, estilos, negrito e outras formatações visuais. Também permite apresentar 
+mensagens personalizadas e receber informações digitadas pelo usuário. A classe Console trabalha em conjunto com outros recursos da biblioteca, 
+como tabelas, painéis e linhas divisórias, possibilitando criar interfaces de terminal mais organizadas. Seu principal objetivo é tornar a comunicação
+entre o programa e o usuário mais clara, facilitando a identificação das informações apresentadas durante a execução.
+
+.O que aprendi: Aprendi que a classe "Console" permite personalizar a aparência das informações no terminal. Posso utilizar esse conhecimento para
+destacar o menu principal, apresentar mensagens de confirmação, identificar alertas e melhorar a organização visual do Estoque Inteligente.
+
+
+Data: 05/12/2026
+6-Pergunta: Qual é a diferença entre `console.print()` e `console.input()`?
+
+Resposta: Os métodos `console.print()` e `console.input()` fazem parte da classe Console da biblioteca Rich, mas possuem finalidades diferentes.
+O método `console.print()` é utilizado para exibir informações no terminal, permitindo aplicar cores, estilos e formatações aos textos. Já o método
+`console.input()` apresenta uma mensagem e aguarda que o usuário digite uma informação pelo teclado, retornando o conteúdo digitado como texto.
+Portanto, enquanto o primeiro é utilizado para mostrar mensagens e resultados, o segundo permite receber informações durante a execução do programa.
+Os dois recursos são importantes para desenvolver aplicações que precisam manter uma comunicação direta com o usuário.
+
+.O que aprendi: Aprendi que "console.print()" é utilizado para apresentar informações, enquanto "console.input()" permite receber dados digitados
+pelo usuário. Posso aplicar essa diferença na construção do menu principal, utilizando o primeiro para apresentar as opções e o segundo para 
+receber as escolhas realizadas.
+
+
+Data: 07/12/2026
+7-Pergunta: Como funciona a criação de tabelas utilizando `Table` e para que servem os métodos `add_column()` e `add_row()`?
+
+Resposta: A classe `Table`, da biblioteca Rich, permite criar tabelas diretamente no terminal, organizando informações em linhas e colunas. Para
+construir uma tabela, primeiro utilizamos `Table()` e, em seguida, adicionamos suas colunas por meio do método `add_column()`, que permite 
+definir os títulos e algumas características de apresentação, como o alinhamento. Depois, utilizamos `add_row()` para inserir os dados correspondentes
+em cada linha. Também é possível personalizar a aparência da tabela, aplicando cores aos cabeçalhos e separando visualmente os registros. 
+Ao finalizar a organização, utilizamos `console.print()` para apresentar a tabela no terminal. Esse recurso facilita a visualização de informações
+que precisam ser comparadas ou consultadas.
+
+.O que aprendi: Aprendi a construir tabelas utilizando "Table", "add_column()" e "add_row()", compreendendo a diferença entre definir as colunas
+e adicionar os registros. Posso aplicar esse conhecimento nas funções de alertas de estoque, sugestões de reposição, histórico de movimentações
+e relatório geral, organizando as informações em tabelas com dados centralizados.
