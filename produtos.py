@@ -65,6 +65,7 @@ def consultar_produtos(lista):
     if len(lista) == 0:
         console.print("[yellow]Não existem produtos cadastrados.[/yellow]")
     else:
+        console.rule("[cyan bold]PRODUTOS CADASTRADOS[/cyan bold]")
         categorias = []
         for produto in lista:
             categoria = produto[2].strip().upper()
@@ -84,7 +85,7 @@ def consultar_produtos(lista):
                         tabela.add_row(
                         str(produto[0]),
                         produto[1],
-                        produto[2],
+                        categoria,
                         str(produto[3]),
                         str(produto[4]),
                         str(produto[5]),
