@@ -48,12 +48,12 @@ def executar_sistema():
             movimentacao = registrar_entrada(produtos)
             if movimentacao != None:
                 salvar_produtos(produtos)
-            salvar_movimentacao(movimentacao)
+                salvar_movimentacao(movimentacao)
         elif escolha == "6":
             movimentacao = registrar_saida(produtos)
             if movimentacao != None:
                 salvar_produtos(produtos)
-            salvar_movimentacao(movimentacao)
+                salvar_movimentacao(movimentacao)
         elif escolha == "7":
             codigo = input("Informe o código do produto:")
             encontrado = buscar_produto(produtos, codigo)
