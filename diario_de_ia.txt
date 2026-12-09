@@ -55,9 +55,36 @@ pois permite analisar informações automaticamente e apresentar resultados de a
 .O que aprendi: Aprendi a utilizar comparações e estruturas condicionais para identificar situações específicas. Posso aplicar esse conhecimento
 na função "mostrar_alertas()", verificando quais produtos possuem quantidade disponível menor ou igual ao estoque mínimo e precisam de atenção.
 
+Data: 02/11/2026
+5-Pergunta: Como podemos localizar um produto específico dentro de uma lista utilizando seu código de identificação?
 
+Resposta: Para localizar um elemento específico dentro de uma lista, podemos utilizar um laço de repetição `for` em conjunto com uma estrutura
+condicional `if`. O laço permite percorrer os elementos armazenados, enquanto a condição realiza uma comparação para verificar se o código de 
+identificação de determinado elemento corresponde ao código informado. Quando essa condição é verdadeira, significa que o elemento procurado 
+foi encontrado, permitindo acessar suas demais informações, como nome, categoria e quantidade. Caso nenhum elemento corresponda ao código informado,
+o programa pode identificar que não existe um registro com aquela identificação. Essa técnica é bastante utilizada em sistemas de cadastro, pois
+permite encontrar informações específicas sem precisar analisar manualmente todos os registros.
+
+.O que aprendi: Aprendi que podemos utilizar um laço "for" e uma condição "if" para localizar produtos por meio de seus códigos. Posso aplicar 
+esse conhecimento na função "buscar_produto()", permitindo encontrar um produto cadastrado e utilizar suas informações nas operações de consulta,
+alteração, exclusão e movimentação.
+
+
+Data: 02/12/2026
+6-Pergunta: Como podemos verificar se uma quantidade informada pelo usuário é válida antes de registrar uma saída de mercadoria?
+
+Resposta: Para verificar se uma quantidade informada é válida, podemos utilizar estruturas condicionais para comparar o valor digitado com algumas
+regras estabelecidas pelo programa. Inicialmente, podemos verificar se a quantidade é maior que zero, evitando que sejam realizadas operações
+com valores negativos ou iguais a zero. Depois, podemos comparar a quantidade solicitada com a quantidade atualmente disponível. Caso o valor
+solicitado seja maior que o estoque existente, a operação deve ser impedida, pois isso provocaria uma quantidade negativa de produtos. Somente
+quando todas as condições forem atendidas, o programa poderá realizar a retirada da quantidade informada. Esse tipo de validação é importante
+para preservar a consistência dos dados e evitar alterações incorretas nos registros.
+
+.O que aprendi: Aprendi a utilizar estruturas condicionais para validar quantidades antes de realizar uma operação. Posso aplicar esse conhecimento
+na função "registrar_saida()", verificando se a quantidade solicitada é positiva e não ultrapassa o estoque disponível, evitando que o sistema 
+registre saídas inválidas.
 Data: 04/12/2026
-5-Pergunta: Qual é a finalidade da classe `Console` da biblioteca Rich e como ela permite personalizar a apresentação do terminal?
+7-Pergunta: Qual é a finalidade da classe `Console` da biblioteca Rich e como ela permite personalizar a apresentação do terminal?
 
 Resposta: A classe `Console`, pertencente à biblioteca Rich, oferece recursos para melhorar a apresentação e a interação de programas executados
 no terminal. Por meio dela, podemos exibir textos com diferentes cores, estilos, negrito e outras formatações visuais. Também permite apresentar 
@@ -70,7 +97,7 @@ destacar o menu principal, apresentar mensagens de confirmação, identificar al
 
 
 Data: 05/12/2026
-6-Pergunta: Qual é a diferença entre `console.print()` e `console.input()`?
+8-Pergunta: Qual é a diferença entre `console.print()` e `console.input()`?
 
 Resposta: Os métodos `console.print()` e `console.input()` fazem parte da classe Console da biblioteca Rich, mas possuem finalidades diferentes.
 O método `console.print()` é utilizado para exibir informações no terminal, permitindo aplicar cores, estilos e formatações aos textos. Já o método
@@ -84,7 +111,7 @@ receber as escolhas realizadas.
 
 
 Data: 07/12/2026
-7-Pergunta: Como funciona a criação de tabelas utilizando `Table` e para que servem os métodos `add_column()` e `add_row()`?
+9-Pergunta: Como funciona a criação de tabelas utilizando `Table` e para que servem os métodos `add_column()` e `add_row()`?
 
 Resposta: A classe `Table`, da biblioteca Rich, permite criar tabelas diretamente no terminal, organizando informações em linhas e colunas. Para
 construir uma tabela, primeiro utilizamos `Table()` e, em seguida, adicionamos suas colunas por meio do método `add_column()`, que permite 
