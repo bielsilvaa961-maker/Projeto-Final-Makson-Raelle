@@ -65,25 +65,32 @@ def consultar_produtos(lista):
     if len(lista) == 0:
         console.print("[yellow]Não existem produtos cadastrados.[/yellow]")
     else:
-        tabela = Table(title="PRODUTOS CADASTRADOS", header_style="bold cyan")
-        tabela.add_column("Código")
-        tabela.add_column("Nome")
-        tabela.add_column("Categoria")
-        tabela.add_column("Quantidade", justify="right")
-        tabela.add_column("Estoque mínimo", justify="right")
-        tabela.add_column("Quantidade ideal", justify="right")
-        tabela.add_column("Preço", justify="right")
-        for produto in lista: 
-            tabela.add_row(
-            str(produto[0]),
-            produto[1],
-            produto[2],
-            str(produto[3]),
-            str(produto[4]),
-            str(produto[5]),
-            f"R$ {produto[6]:.2f}"
-            )
-        console.print(tabela)
+        categorias = []
+        for produto in lista:
+            categoria = produto[2].strip().upper()
+            if categoria not in categorias:
+                categorias.append(categoria)
+        for categoria in categorias:
+            tabela = Table(title=f"PRODUTOS - {categoria.upper()}", header_style="bold cyan", show_lines=True)
+            tabela.add_column("Código")
+            tabela.add_column("Nome")
+            tabela.add_column("Categoria")
+            tabela.add_column("Quantidade", justify="right")
+            tabela.add_column("Estoque mínimo", justify="right")
+            tabela.add_column("Quantidade ideal", justify="right")
+            tabela.add_column("Preço", justify="right")
+            for produto in lista:
+                if produto[2].strip().upper() == categoria:
+                        tabela.add_row(
+                        str(produto[0]),
+                        produto[1],
+                        produto[2],
+                        str(produto[3]),
+                        str(produto[4]),
+                        str(produto[5]),
+                        f"R$ {produto[6]:.2f}"
+                        )
+            console.print(tabela)
 
 # Criar a função para alterar o produto
 def alterar_produto(lista):
