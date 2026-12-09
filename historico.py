@@ -7,8 +7,8 @@ def salvar_movimentacao(movimentacao):
     with open("movimentacoes.csv","a",newline="",encoding="utf-8") as arq:
         salvador = csv.writer(arq)
         if arq.tell() == 0:
-            salvador.writerow(["codigo","nome","tipo","quatidade"])
-            salvador.writerow(movimentacao)
+            salvador.writerow(["codigo", "nome", "tipo", "quantidade"])
+        salvador.writerow(movimentacao)
             
 def consultar_movimentacoes():
     console.rule("[cyan bold]HISTÓRICO DE MOVIMENTAÇÕES[/cyan bold]")
@@ -32,4 +32,4 @@ def consultar_movimentacoes():
                     linha[2],
                     linha[3]
                 )
-        console.print(tabela)
+            console.print(tabela)
