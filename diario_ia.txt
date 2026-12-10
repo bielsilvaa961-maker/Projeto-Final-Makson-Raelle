@@ -1,0 +1,104 @@
+# Meu Diário de IA do Nosso Projeto
+Projeto: Estoque Inteligente  
+Autora: Raelle
+
+Data: 28/11/2026
+
+Pergunta 1: Qual é a responsabilidade do main.py em um projeto organizado em vários arquivos?
+
+Resposta da IA: O arquivo main.py é responsável por iniciar e coordenar a execução principal de um programa.
+Em projetos organizados em diferentes módulos, ele funciona como um ponto central que reúne as funcionalidades e
+permite que o usuário acesse cada uma delas por meio de um menu. Geralmente, esse arquivo apresenta as opções disponíveis,
+recebe as escolhas do usuário e chama as funções responsáveis por realizar cada operação. Também pode controlar a repetição
+do menu, permitindo que o programa continue funcionando até que o usuário escolha encerrá-lo. Essa divisão evita que todas as
+funcionalidades fiquem concentradas em um único arquivo, tornando o código mais organizado e facilitando sua manutenção.
+
+O que eu compreendi: Aprendi que o main.py é responsável por coordenar a execução do programa e estabelecer
+a comunicação entre os módulos. Posso aplicar esse conhecimento nas funções menu_principal() e executar_sistema(),
+organizando as opções e direcionando o usuário para as funcionalidades do estoque.
+
+
+Data: 30/11/2026
+
+Pergunta 2: Para que servem csv.reader() e csv.writer()?
+
+Resposta da IA: As funções csv.reader() e csv.writer() pertencem à biblioteca CSV do Python e permitem realizar operações de
+leitura e escrita em arquivos nesse formato. O csv.reader() é utilizado para recuperar informações armazenadas, percorrendo
+os registros linha por linha. Já o csv.writer() permite gravar dados no arquivo, organizando as informações em linhas e colunas.
+Esses recursos são importantes em programas que precisam manter registros salvos mesmo depois de serem encerrados.
+Dessa maneira, os arquivos CSV podem ser utilizados para armazenar cadastros, históricos e outras informações que precisam
+ser recuperadas posteriormente.
+
+O que eu compreendi: Aprendi a diferença entre ler e gravar informações em arquivos CSV. Posso utilizar esse conhecimento nas funções
+carregar_produtos(), salvar_produtos() e salvar_movimentacao(), permitindo armazenar e recuperar os dados necessários para o 
+funcionamento do sistema.
+
+
+Data: 02/12/2026
+
+Pergunta 3: O que significa FileNotFoundError quando executamos um programa Python?
+
+Resposta da IA: O erro FileNotFoundError acontece quando o Python tenta acessar um arquivo que não consegue encontrar no caminho
+informado. Isso pode ocorrer quando o arquivo ainda não existe, quando seu nome foi escrito incorretamente ou quando o programa
+está sendo executado a partir de uma pasta diferente daquela em que o arquivo está armazenado. Para identificar esse problema,
+é importante verificar o nome do arquivo, sua localização e o caminho utilizado durante a abertura. Esse erro é comum em programas
+que dependem de arquivos externos para recuperar informações, pois a ausência desses arquivos pode impedir que determinadas operações
+sejam realizadas corretamente.
+
+O que eu compreendi: Aprendi que esse erro indica que o Python não conseguiu localizar o arquivo solicitado. Posso aplicar esse conhecimento
+verificando a localização e os nomes dos arquivos produtos.csv e movimentacoes.csv, evitando problemas durante o carregamento dos dados.
+
+
+Data: 03/12/2026
+
+Pergunta 4: Por que precisamos ignorar o cabeçalho durante a leitura de um arquivo CSV?
+
+Resposta da IA: O cabeçalho de um arquivo CSV é a primeira linha do documento e geralmente contém os nomes das colunas, identificando
+o tipo de informação armazenada em cada posição. Durante a leitura dos registros, precisamos diferenciar essa linha das demais,
+pois ela não representa um dado real, mas apenas uma identificação das informações. Caso o cabeçalho seja tratado como um registro
+comum, o programa poderá interpretar palavras como nomes de produtos, quantidades ou preços, provocando resultados incorretos e
+possíveis erros durante conversões numéricas. Por isso, podemos utilizar uma variável de controle e uma estrutura condicional para
+ignorar a primeira linha e processar somente os registros que representam dados.
+
+O que eu compreendi: Aprendi que o cabeçalho serve para identificar as colunas do arquivo CSV e não deve ser tratado como um registro comum.
+Posso aplicar esse conhecimento nas funções de carregamento dos produtos e consulta das movimentações, utilizando a variável cabecalho
+para ignorar a primeira linha.
+
+Pergunta 5: Para que serve o Table em Python e como posso utilizá-lo no meu código?
+
+Resposta da IA: O Table é um recurso da biblioteca Rich que permite criar tabelas organizadas e visualmente mais bonitas no terminal. Com ele, 
+podemos separar as informações em colunas e linhas, facilitando a leitura dos dados. Para utilizá-lo, primeiro precisamos importar o Table 
+com from rich.table import Table. Depois, criamos uma tabela, adicionamos as colunas com add_column() e inserimos as informações nas linhas
+ com add_row(). No projeto de estoque, ele pode ser utilizado para mostrar os produtos cadastrados e suas informações de maneira organizada.
+
+O que eu compreendi: Entendi que o Table ajuda a organizar os dados dos produtos em colunas, como nome, código e quantidade em estoque, facilitando
+ a consulta e evitando que as informações fiquem todas misturadas no terminal.
+
+Data: 05/12/2026
+
+Pergunta 6: Por que os valores numéricos recuperados de um CSV precisam ser convertidos utilizando int() ou float()?
+
+Resposta da IA: Quando utilizamos o método csv.reader() para ler um arquivo CSV, as informações recuperadas são recebidas inicialmente como strings,
+ou seja, textos. Isso acontece mesmo quando os valores foram originalmente armazenados como números inteiros ou decimais. Essa característica 
+pode causar dificuldades quando precisamos realizar cálculos, pois os textos não podem ser utilizados diretamente em operações matemáticas da 
+mesma maneira que os números. Para resolver isso, utilizamos int() para transformar informações em números inteiros e float() para converter 
+valores que possuem casas decimais. Essa conversão permite trabalhar corretamente com quantidades, preços e outros dados numéricos armazenados 
+nos arquivos.
+
+O que eu compreendi: Aprendi que os valores numéricos recuperados de um CSV precisam ser convertidos antes de serem utilizados em cálculos. 
+Posso aplicar esse conhecimento na função carregar_produtos(), utilizando int() para as quantidades e float() para os preços dos produtos.
+
+
+Data: 06/12/2026
+
+Pergunta 7: Qual é a diferença entre os modos de abertura "r", "w" e "a" de um arquivo?
+
+Resposta da IA: Os modos "r", "w" e "a" são utilizados na função open() do Python e determinam como um arquivo será acessado. O modo "r" 
+permite abrir um arquivo para realizar a leitura das informações armazenadas. O modo "w" permite escrever novos dados, mas possui 
+a característica de substituir o conteúdo anterior caso o arquivo já exista. Já o modo "a" permite acrescentar novas informações ao 
+final do arquivo, preservando os registros que já estavam armazenados. Cada modo possui uma finalidade específica e deve ser escolhido 
+de acordo com a operação que será realizada, principalmente em programas que precisam atualizar ou consultar informações salvas.
+
+O que eu compreendi: Aprendi que cada modo de abertura possui uma finalidade diferente e que é importante escolher o adequado para evitar a 
+perda de informações. Posso aplicar esse conhecimento na leitura dos produtos, no salvamento de dados atualizados e no registro de novas
+movimentações, preservando o histórico já existente.
