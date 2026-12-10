@@ -102,3 +102,18 @@ de acordo com a operação que será realizada, principalmente em programas que 
 O que eu compreendi: Aprendi que cada modo de abertura possui uma finalidade diferente e que é importante escolher o adequado para evitar a 
 perda de informações. Posso aplicar esse conhecimento na leitura dos produtos, no salvamento de dados atualizados e no registro de novas
 movimentações, preservando o histórico já existente.
+
+
+Data: 10/12/2026
+
+Pergunta 8: O que é a biblioteca Rich em Python, quais são suas principais funções e como ela pode ser utilizada para
+melhorar a organização e a aparência de um programa no terminal?
+
+Resposta da IA:A Rich é uma biblioteca do Python que permite personalizar a apresentação das informações no terminal, utilizando cores, estilos,
+tabelas e divisórias. Ela possui diferentes funções, como console.print(), que exibe mensagens com formatações, console.rule(), que cria linhas de 
+separação com títulos, e Table(), que organiza informações em linhas e colunas. Para utilizá-la, é necessário importar os recursos desejados, como 
+Console e Table, e criar um objeto Console. No meu projeto de estoque, a Rich é utilizada para destacar mensagens, organizar os relatórios e facilitar 
+a visualização das informações dos produtos.
+
+O que eu compreendi: Entendi que a Rich é uma biblioteca que melhora a interface do programa sem alterar seu funcionamento principal. Aprendi que posso 
+usar suas funções para destacar avisos, criar divisórias entre as partes do sistema e apresentar os produtos em tabelas organizadas.
