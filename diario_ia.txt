@@ -109,7 +109,7 @@ Data: 10/12/2026
 Pergunta 8: O que é a biblioteca Rich em Python, quais são suas principais funções e como ela pode ser utilizada para
 melhorar a organização e a aparência de um programa no terminal?
 
-Resposta da IA:A Rich é uma biblioteca do Python que permite personalizar a apresentação das informações no terminal, utilizando cores, estilos,
+Resposta da IA: A Rich é uma biblioteca do Python que permite personalizar a apresentação das informações no terminal, utilizando cores, estilos,
 tabelas e divisórias. Ela possui diferentes funções, como console.print(), que exibe mensagens com formatações, console.rule(), que cria linhas de 
 separação com títulos, e Table(), que organiza informações em linhas e colunas. Para utilizá-la, é necessário importar os recursos desejados, como 
 Console e Table, e criar um objeto Console. No meu projeto de estoque, a Rich é utilizada para destacar mensagens, organizar os relatórios e facilitar 
@@ -117,3 +117,13 @@ a visualização das informações dos produtos.
 
 O que eu compreendi: Entendi que a Rich é uma biblioteca que melhora a interface do programa sem alterar seu funcionamento principal. Aprendi que posso 
 usar suas funções para destacar avisos, criar divisórias entre as partes do sistema e apresentar os produtos em tabelas organizadas.
+
+Pergunta 9: O que é o comando arq.tell() em Python, para que ele serve e como pode ser utilizado no armazenamento e na leitura de arquivos?
+
+Resposta da IA: O comando arq.tell() é utilizado para informar a posição atual do cursor dentro de um arquivo. Esse cursor indica em qual posição da 
+leitura ou escrita o programa está. Ele retorna um número que representa essa posição, contando os bytes desde o início do arquivo. Pode ser utilizado 
+para acompanhar o avanço da leitura ou identificar onde o programa está trabalhando dentro do arquivo. É importante lembrar que ele não altera a posição 
+do cursor, apenas informa onde ele está.
+
+O que eu compreendi: Entendi que o arq.tell() serve para descobrir em qual posição o programa está dentro de um arquivo durante a leitura ou escrita, 
+permitindo acompanhar o deslocamento do cursor sem modificá-lo.
