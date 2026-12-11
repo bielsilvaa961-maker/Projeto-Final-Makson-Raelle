@@ -55,7 +55,7 @@ def executar_sistema():
                 salvar_produtos(produtos)
                 salvar_movimentacao(movimentacao)
         elif escolha == "7":
-            codigo = input("Informe o código do produto:")
+            codigo = input("Informe o código do produto:").strip().upper()
             encontrado = buscar_produto(produtos, codigo)
             if encontrado == None:
                 console.print("[red]Produto não encontrado.[/red]")

@@ -96,7 +96,7 @@ def consultar_produtos(lista):
 # Criar a função para alterar o produto
 def alterar_produto(lista):
     console.rule("[bold cyan]ALTERAR PRODUTO[/bold cyan]")
-    codigo = input("Informe o código do produto: ").strip()
+    codigo = input("Informe o código do produto: ").strip().upper()
     encontrado = buscar_produto(lista, codigo)
     if encontrado == None:
         console.print("[red]Produto não encontrado.[/red]")
@@ -122,7 +122,7 @@ def alterar_produto(lista):
 
 def excluir_produto(lista):
     console.rule("[cyan bold]REMOVER PRODUTO[/cyan bold]")
-    codigo = input("Informe o código do produto que deseja excluir: ").strip()
+    codigo = input("Informe o código do produto que deseja excluir: ").strip().upper()
     encontrado = buscar_produto(lista, codigo)
     if encontrado == None:
         console.print("[red]Produto não encontrado.[/red]")
@@ -137,11 +137,12 @@ def excluir_produto(lista):
 
 def registrar_entrada(lista):
     console.rule("[cyan bold]RESGISTRAR ENTRADA[/cyan bold]")
-    codigo = input("Informe o código do produto: ").strip()
+    codigo = input("Informe o código do produto: ").strip().upper()
     encontrado = buscar_produto(lista, codigo)
     if encontrado == None:
         console.print("[red]Produto não encontrado.[/red]")
     else:
+        console.print(f"[yellow]Produto encontrado: {encontrado[1]}[/yellow]")
         quantidade = int(input("Quantidade recebida: ").strip())
         if quantidade <= 0:
             console.print("[red]Quantidade inválida.[/red]")
@@ -152,11 +153,12 @@ def registrar_entrada(lista):
 
 def registrar_saida(lista):
     console.rule("[cyan bold]RESGISTRAR SAÍDA[/cyan bold]")
-    codigo = input("Informe o código do produto: ").strip()
+    codigo = input("Informe o código do produto: ").strip().upper()
     encontrado = buscar_produto(lista, codigo)
     if encontrado == None:
         console.print("[red]Produto não encontrado.[/red]")
     else:
+        console.print(f"[yellow]Produto encontrado: {encontrado[1]}[/yellow]")
         print("Quantidade disponível:", encontrado[3])
         quantidade = int(input("Quantidade que sairá: ").strip())
         if quantidade <= 0 or quantidade > encontrado[3]:
