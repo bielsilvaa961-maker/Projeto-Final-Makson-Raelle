@@ -87,4 +87,5 @@ def executar_sistema():
             break
         else:
             console.print("[red]Escolha inválida. Tente novamente![/red]")
-executar_sistema()            
+if __name__ == "__main__":
+    executar_sistema()            
