@@ -28,7 +28,7 @@ def validar_produto(lista, produto):
 # Vou iniciar a função de cadastar o produto
 def cadastrar_produto(lista):
     console.rule("[bold cyan]CADASTRO DE PRODUTO[/bold cyan]")
-    codigo = input("Código: ").strip()
+    codigo = input("Código: ").strip().upper()
     nome = input("Nome: ").strip()
     categoria = input("Categoria: ").strip()
 
@@ -50,7 +50,7 @@ def cadastrar_produto(lista):
         quantidade_ideal_texto = input("Informe novamente a quantidade ideal: ").strip()
     quantidade_ideal = int(quantidade_ideal_texto)
 
-    preco = float(input("Preço (use ponto, exemplo: 12.50): "))
+    preco = float(input("Preço (use ponto, exemplo: 12.50): ").strip())
     novo_produto = [codigo, nome, categoria, quantidade, estoque_minimo, quantidade_ideal, preco]
 
     # Executar a função validar_produto para retornar um resultado, complementando o cadastro
@@ -127,6 +127,7 @@ def excluir_produto(lista):
     if encontrado == None:
         console.print("[red]Produto não encontrado.[/red]")
     else:
+        console.print(f"[yellow]Produto: {encontrado[1]}[/yellow]")
         confirmacao = input("Deseja realmente excluir? (s/n): ").strip().lower()
         if confirmacao == "s":
             lista.remove(encontrado)
